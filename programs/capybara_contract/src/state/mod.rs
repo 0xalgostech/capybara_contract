@@ -4,7 +4,12 @@ use anchor_lang::prelude::*;
 #[derive(Default)]
 pub struct GlobalAccount {
     pub initializer: Pubkey,
-    pub collection: Pubkey
+    pub collection: Pubkey,
+    pub cray_token_mint: Pubkey,
+    pub nft_cost_lamports: u64,
+    pub nft_total_supply: u64,
+    pub current_nft_id: u64,
+    pub middle_airdrop_amount: u64,
 }
 
 #[account]

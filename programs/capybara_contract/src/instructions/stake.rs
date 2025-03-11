@@ -4,7 +4,7 @@ use anchor_lang::prelude::*;
 use anchor_spl::token::{ mint_to, Mint, MintTo, Token, TokenAccount, Transfer };
 use anchor_spl::associated_token::AssociatedToken;
 use anchor_spl::metadata::MetadataAccount;
-use mpl_token_metadata::ID;
+use anchor_spl::metadata::mpl_token_metadata::ID;
 
 #[derive(Accounts)]
 pub struct StakeCtx<'info> {
@@ -39,9 +39,9 @@ pub struct StakeCtx<'info> {
     )]
     pub staked_nft_token_account: Box<Account<'info, TokenAccount>>,
     #[account(
-        seeds = [b"metadata", mpl_token_metadata::ID.as_ref(), nft_mint.key().as_ref()],
+        seeds = [b"metadata", ID.as_ref(), nft_mint.key().as_ref()],
         bump,
-        seeds::program = mpl_token_metadata::ID
+        seeds::program = ID
     )]
     pub nft_metadata: Box<Account<'info, MetadataAccount>>,
     #[account(mut)]

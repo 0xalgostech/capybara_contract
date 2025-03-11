@@ -4,7 +4,7 @@ use anchor_lang::prelude::*;
 use anchor_spl::token::{ mint_to, Mint, MintTo, Token, TokenAccount };
 use anchor_spl::associated_token::AssociatedToken;
 use anchor_spl::metadata::MetadataAccount;
-use mpl_token_metadata::ID;
+use anchor_spl::metadata::mpl_token_metadata::ID;
 
 #[derive(Accounts)]
 pub struct BreedCtx<'info> {
@@ -22,9 +22,9 @@ pub struct BreedCtx<'info> {
     )]
     pub father_token_account: Account<'info, TokenAccount>,
     #[account(
-        seeds = [b"metadata", mpl_token_metadata::ID.as_ref(), father_mint.key().as_ref()],
+        seeds = [b"metadata", ID.as_ref(), father_mint.key().as_ref()],
         bump,
-        seeds::program = mpl_token_metadata::ID
+        seeds::program = ID
     )]
     pub father_metadata: Account<'info, MetadataAccount>,
     pub mother_mint: Account<'info, Mint>,
@@ -35,9 +35,9 @@ pub struct BreedCtx<'info> {
     )]
     pub mother_token_account: Account<'info, TokenAccount>,
     #[account(
-        seeds = [b"metadata", mpl_token_metadata::ID.as_ref(), mother_mint.key().as_ref()],
+        seeds = [b"metadata", ID.as_ref(), mother_mint.key().as_ref()],
         bump,
-        seeds::program = mpl_token_metadata::ID
+        seeds::program = ID
     )]
     pub mother_metadata: Account<'info, MetadataAccount>,
     #[account(

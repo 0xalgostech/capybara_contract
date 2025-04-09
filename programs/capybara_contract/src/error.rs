@@ -16,4 +16,8 @@ pub enum ErrorCode {
     CrayTokenNotCorrect,
     #[msg("NFT total supply reached")]
     NFTTotalSupplyReached,
+    #[msg("Invalid NFT number")]
+    InvalidNftNumber,
+    #[msg("NFT number already minted")]
+    NftNumberAlreadyMinted,
 }

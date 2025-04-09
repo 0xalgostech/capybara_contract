@@ -10,6 +10,16 @@ pub struct GlobalAccount {
     pub nft_total_supply: u64,
     pub current_nft_id: u64,
     pub middle_airdrop_amount: u64,
+    pub json_uri_prefix: String,
+    pub nft_name_prefix: String,
+    pub token_withdraw_allowed: u64
+}
+
+
+#[account]
+#[derive(Default)]
+pub struct MintStatusAccount {
+    pub minted: u64
 }
 
 #[account]
@@ -26,3 +36,5 @@ pub struct BreedDataAccount {
     pub father: Pubkey,
     pub mother: Pubkey
 }
+
+

@@ -5,33 +5,32 @@ use anchor_spl::{
     associated_token::{AssociatedToken}
 };
 use anchor_lang::prelude::*;
+use mpl_core::accounts::BaseAssetV1;
 
 
 #[derive(Accounts)]
 pub struct DepositTokenCtx <'info> {
-    #[account(
-        init_if_needed,
-        seeds=[b"token-vault"],
-        bump,
-        payer=signer,
-        token::mint=cray_token_mint,
-        token::authority=global_account,
-    )]
-    pub vault_token_account: Account<'info, TokenAccount>,
-
     #[account(
         mut,
         seeds = [b"global-account" ],
         bump,
     )]
     pub global_account: Account<'info, GlobalAccount>,
+    #[account(
+        mut,
+        seeds = [b"token-vault", nft_mint.key().as_ref()],
+        bump
+    )]
+    pub bounded_token_account: Account<'info, TokenAccount>,
 
     #[account(
         mut,
-        associated_token::mint=cray_token_mint,
-        associated_token::authority=signer,
+        token::mint = cray_token_mint,
+        token::authority = signer
     )]
-    pub sender_token_account: Account<'info, TokenAccount>,
+    pub sender_token_account: Box<Account<'info, TokenAccount>>,
+    #[account(mut)]
+    pub nft_mint: Account<'info, BaseAssetV1>,
     pub cray_token_mint: Account<'info, Mint>,
     #[account(mut)]
     pub signer: Signer<'info>,
@@ -42,10 +41,11 @@ pub struct DepositTokenCtx <'info> {
 
 pub fn handler(ctx: Context<DepositTokenCtx>, amount: u64) -> Result<()> {
     require!(ctx.accounts.cray_token_mint.key() == ctx.accounts.global_account.cray_token_mint, ErrorCode::CrayTokenNotCorrect);
+    require!(ctx.accounts.nft_mint.owner == ctx.accounts.signer.key(), ErrorCode::NftOwnerError);
 
     let transfer_instruction = Transfer {
         from: ctx.accounts.sender_token_account.to_account_info(),
-        to: ctx.accounts.vault_token_account.to_account_info(),
+        to: ctx.accounts.bounded_token_account.to_account_info(),
         authority: ctx.accounts.signer.to_account_info(),
     };
     let cpi_ctx = CpiContext::new(

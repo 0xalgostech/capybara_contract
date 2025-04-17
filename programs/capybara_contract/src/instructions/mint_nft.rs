@@ -15,13 +15,28 @@ use mpl_core::types::{
 
 use anchor_spl::token::{ mint_to, Mint, MintTo, Token, TokenAccount, Transfer };
 
-pub fn handler(ctx: Context<CreateNftCtx>, nft_number: u64) -> Result<()> {
+#[derive(AnchorDeserialize, AnchorSerialize)]
+pub struct CreateNftArgs {
+    name: String,
+    uri: String,
+    nft_number: u64,
+    sex: String,
+    speed: String,
+    swimming: String,
+    grazing: String,
+    social: String,
+    chill: String,
+    curiosity: String,
+    size: String,
+}
+
+pub fn handler(ctx: Context<CreateNftCtx>, args: CreateNftArgs) -> Result<()> {
     require!(
         ctx.accounts.global_account.current_nft_id < ctx.accounts.global_account.nft_total_supply,
         ErrorCode::NFTTotalSupplyReached
     );
     require!(
-        nft_number <= ctx.accounts.global_account.nft_total_supply && nft_number > 0,
+        args.nft_number <= ctx.accounts.global_account.nft_total_supply && args.nft_number > 0,
         ErrorCode::InvalidNftNumber
     );
     require!(
@@ -76,15 +91,47 @@ pub fn handler(ctx: Context<CreateNftCtx>, nft_number: u64) -> Result<()> {
                     key: "token_amount".to_string(),
                     value: amount.to_string(),
                 },
+                Attribute {
+                    key: "sex".to_string(),
+                    value: args.sex,
+                },
+                Attribute {
+                    key: "speed".to_string(),
+                    value: args.speed,
+                },
+                Attribute {
+                    key: "swimming".to_string(),
+                    value: args.swimming,
+                },
+                Attribute {
+                    key: "grazing".to_string(),
+                    value: args.grazing,
+                },
+                Attribute {
+                    key: "social".to_string(),
+                    value: args.social,
+                },
+                Attribute {
+                    key: "chill".to_string(),
+                    value: args.chill,
+                },
+                Attribute {
+                    key: "curiosity".to_string(),
+                    value: args.curiosity,
+                },
+                Attribute {
+                    key: "size".to_string(),
+                    value: args.size,
+                },
             ],
         }),
         authority: Some(PluginAuthority::UpdateAuthority),
     });
 
-    let nft_name = format!("{}{}", ctx.accounts.global_account.nft_name_prefix, nft_number.to_string());
-    let nft_uri = format!("{}{}.json", ctx.accounts.global_account.json_uri_prefix, nft_number.to_string());
-
+    let nft_name = args.name;
+    let nft_uri = args.uri;
     let signer_seeds = &[b"global-account".as_ref(), &[ctx.bumps.global_account]];
+
     CreateV2CpiBuilder::new(&ctx.accounts.mpl_core_program.to_account_info())
         .asset(&ctx.accounts.nft_mint.to_account_info())
         .collection(Some(&ctx.accounts.collection.to_account_info()))
@@ -103,7 +150,7 @@ pub fn handler(ctx: Context<CreateNftCtx>, nft_number: u64) -> Result<()> {
 }
 
 #[derive(Accounts)]
-#[instruction(nft_number: u64)]
+#[instruction(args: CreateNftArgs)]
 pub struct CreateNftCtx<'info> {
     #[account(mut)]
     pub nft_mint: Signer<'info>,
@@ -135,7 +182,7 @@ pub struct CreateNftCtx<'info> {
     pub bounded_token_account: Box<Account<'info, TokenAccount>>,
     #[account(
         init,
-        seeds = [b"mint-status", nft_number.to_be_bytes().as_ref()],
+        seeds = [b"mint-status", args.nft_number.to_be_bytes().as_ref()],
         bump,
         payer=payer,
         space = 8 + std::mem::size_of::<MintStatusAccount>()

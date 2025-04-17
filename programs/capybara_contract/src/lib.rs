@@ -13,7 +13,7 @@ pub use crate::{
     state::*,
 };
 
-declare_id!("AJh6JdyVWYBmJ4MH7ZSTLLL6V3yWDankUoH6ypDbBe2H");
+declare_id!("A3pA4fnZj5A74iUqHk49mrLGTqBecDWDRnK4sksrc8iq");
 
 #[program]
 pub mod capybara_contract {
@@ -31,8 +31,8 @@ pub mod capybara_contract {
     pub fn create_collection(ctx: Context<CreateCollectionCtx>, args: CreateCollectionArgs) -> Result<()> {
         create_collection::handler(ctx, args)
     }
-    pub fn mint_nft(ctx: Context<CreateNftCtx>, nft_number: u64) -> Result<()> {
-        mint_nft::handler(ctx, nft_number)
+    pub fn mint_nft(ctx: Context<CreateNftCtx>, args: CreateNftArgs) -> Result<()> {
+        mint_nft::handler(ctx, args)
     }
     pub fn withdraw_sol(ctx: Context<WithdrawSolCtx>, amount: u64) -> Result<()> {
         withdraw_sol::handler(ctx, amount)

@@ -38,8 +38,6 @@ describe("capybara_contract", () => {
         nftTotalSupply:  new anchor.BN("6666"),
         middleAirdropAmount:  new anchor.BN("600000000000"),
         crayTokenMint: capyTokenMint,
-        jsonUriPrefix: "https://cosmiccapybaras.com/nfts/json/",
-        nftNamePrefix: "Cosmic Capybara #",
       })
       .accountsPartial({
         globalAccount: globalAccount,

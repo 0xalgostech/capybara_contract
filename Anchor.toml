@@ -5,7 +5,7 @@ resolution = true
 skip-lint = false
 
 [programs.localnet]
-capybara_contract = "AJh6JdyVWYBmJ4MH7ZSTLLL6V3yWDankUoH6ypDbBe2H"
+capybara_contract = "A3pA4fnZj5A74iUqHk49mrLGTqBecDWDRnK4sksrc8iq"
 
 [registry]
 url = "https://api.apr.dev"

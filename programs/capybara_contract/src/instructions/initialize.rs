@@ -1,4 +1,5 @@
 pub use crate::{ constants::*, error::*, instructions::*, state::* };
+use crate::error::ErrorCode;
 use anchor_lang::prelude::*;
 use anchor_spl::token::Mint;
 #[derive(Accounts)]
@@ -17,6 +18,7 @@ pub struct InitializeCtx<'info> {
 }
 
 pub fn handler(ctx: Context<InitializeCtx>, args: InitializeArgs) -> Result<()> {
+    require!(ctx.accounts.global_account.initialized == false || ctx.accounts.global_account.initializer == ctx.accounts.signer.key(), ErrorCode::NotInitializer);
     ctx.accounts.global_account.initializer = ctx.accounts.signer.key();
     ctx.accounts.global_account.current_nft_id = 0;
     ctx.accounts.global_account.nft_cost_lamports = args.nft_cost_lamports;

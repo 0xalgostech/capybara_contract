@@ -25,6 +25,9 @@ pub fn handler(ctx: Context<InitializeCtx>, args: InitializeArgs) -> Result<()> 
     ctx.accounts.global_account.cray_token_mint = args.cray_token_mint;
     ctx.accounts.global_account.nft_total_supply = args.nft_total_supply;
     ctx.accounts.global_account.middle_airdrop_amount = args.middle_airdrop_amount;
+    ctx.accounts.global_account.pro_pass_collection = args.pro_pass_collection;
+    ctx.accounts.global_account.blessing_royalties_address = args.blessing_royalties_address;
+    ctx.accounts.global_account.parent_royalties_address = args.parent_royalties_address;
     Ok(())
 }
 
@@ -35,4 +38,7 @@ pub struct InitializeArgs {
     pub nft_total_supply: u64,
     pub middle_airdrop_amount: u64,
     pub cray_token_mint: Pubkey,
+    pub pro_pass_collection: Pubkey,
+    pub blessing_royalties_address: Pubkey,
+    pub parent_royalties_address: Pubkey,
 }

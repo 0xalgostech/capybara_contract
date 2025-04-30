@@ -28,6 +28,9 @@ pub struct CreateNftArgs {
     chill: String,
     curiosity: String,
     size: String,
+    faction: String,
+    realm_affiliation: String,
+    rarity_score: String,
 }
 
 pub fn handler(ctx: Context<CreateNftCtx>, args: CreateNftArgs) -> Result<()> {
@@ -82,11 +85,25 @@ pub fn handler(ctx: Context<CreateNftCtx>, args: CreateNftArgs) -> Result<()> {
     anchor_spl::token::transfer(cpi_ctx, amount)?;
 
     msg!("Run mint_to");
+    let clock = Clock::get()?;
+    let current_timestamp = clock.unix_timestamp.to_string();
 
     let mut plugins: Vec<PluginAuthorityPair> = vec![];
     plugins.push(PluginAuthorityPair {
         plugin: Plugin::Attributes(Attributes {
             attribute_list: vec![
+                Attribute {
+                    key: "faction".to_string(),
+                    value: args.faction.to_string(),
+                },
+                Attribute {
+                    key: "realm_affiliation".to_string(),
+                    value: args.realm_affiliation.to_string(),
+                },
+                Attribute {
+                    key: "rarity_score".to_string(),
+                    value: args.rarity_score.to_string(),
+                },
                 Attribute {
                     key: "token_amount".to_string(),
                     value: amount.to_string(),
@@ -122,6 +139,14 @@ pub fn handler(ctx: Context<CreateNftCtx>, args: CreateNftArgs) -> Result<()> {
                 Attribute {
                     key: "size".to_string(),
                     value: args.size,
+                },
+                Attribute {
+                    key: "breeding_capacity".to_string(),
+                    value: String::from("0"),
+                },
+                Attribute {
+                    key: "timestamp".to_string(),
+                    value: current_timestamp,
                 },
             ],
         }),

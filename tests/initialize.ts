@@ -38,6 +38,9 @@ describe("capybara_contract", () => {
         nftTotalSupply:  new anchor.BN("6666"),
         middleAirdropAmount:  new anchor.BN("600000000000"),
         crayTokenMint: capyTokenMint,
+        proPassCollection: new PublicKey("FqQ8pJYSVuYDqZY2rvMyNnQoQpyrdtPdoW9nAQ1gCyHf"),
+        blessingRoyaltiesAddress: new PublicKey("95nNqvZYEZ4b5yc8uTZy79xnyPAV8NPiyRrkRnSxvh3r"),
+        parentRoyaltiesAddress: new PublicKey("EPZe9EWe3bDaZMNGm5rpG4dhV9ZWSwPkwfhCgdQBzYbS"),
       })
       .accountsPartial({
         globalAccount: globalAccount,

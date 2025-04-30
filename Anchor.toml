@@ -5,7 +5,7 @@ resolution = true
 skip-lint = false
 
 [programs.localnet]
-capybara_contract = "A3pA4fnZj5A74iUqHk49mrLGTqBecDWDRnK4sksrc8iq"
+capybara_contract = "9NTt8AW8aMmhyGYy9ffQjNsMqx34SryqS6JKSLX1bnZy"
 
 [registry]
 url = "https://api.apr.dev"
@@ -16,7 +16,9 @@ wallet = "~/.config/solana/id.json"
 
 [scripts]
 create_collection = "yarn run ts-mocha -p ./tsconfig.json -t 1000000 tests/create_collection.ts"
+create_blessing_collection = "yarn run ts-mocha -p ./tsconfig.json -t 1000000 tests/create_collection_blessing.ts"
 create_nft = "yarn run ts-mocha -p ./tsconfig.json -t 1000000 tests/create_nft.ts"
+create_blessing_nft = "yarn run ts-mocha -p ./tsconfig.json -t 1000000 tests/create_blessing_nft.ts"
 deposit_token_owner = "yarn run ts-mocha -p ./tsconfig.json -t 1000000 tests/deposit_token_owner.ts"
 initialize = "yarn run ts-mocha -p ./tsconfig.json -t 1000000 tests/initialize.ts"
 test = "yarn run ts-mocha -p ./tsconfig.json -t 1000000 tests/**/*.ts"

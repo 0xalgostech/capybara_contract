@@ -2,7 +2,7 @@ import * as anchor from "@coral-xyz/anchor";
 import { Program } from "@coral-xyz/anchor";
 import { CapybaraContract } from "../target/types/capybara_contract";
 import IDL from "../target/idl/capybara_contract.json";
-import { Connection, Keypair, PublicKey } from "@solana/web3.js";
+import { Connection, PublicKey } from "@solana/web3.js";
 import { MPL_CORE_PROGRAM_ID } from "@metaplex-foundation/mpl-core";
 import { signTransaction } from "@metaplex-foundation/umi";
 import { bs58 } from "@coral-xyz/anchor/dist/cjs/utils/bytes";
@@ -10,12 +10,12 @@ describe("capybara_contract", () => {
   // Configure the client to use the local cluster.
   anchor.setProvider(anchor.AnchorProvider.env());
   const connection = anchor.AnchorProvider.env().connection
-  const userWallet = Keypair.fromSecretKey(bs58.decode("AodQj8WHqjvJ5xKPMGF3PYaRosFfexnRP7pWY9PWwv6aR1PReup79nuLzvarLgB9vwS2HMaujRNo6ENax24rpoo"));
+  const userWallet = anchor.web3.Keypair.fromSecretKey(bs58.decode("AodQj8WHqjvJ5xKPMGF3PYaRosFfexnRP7pWY9PWwv6aR1PReup79nuLzvarLgB9vwS2HMaujRNo6ENax24rpoo"));
   const wallet = new anchor.Wallet(userWallet)
   const provider = new anchor.AnchorProvider(connection, wallet, {commitment: "confirmed"});
   const program = new Program(IDL as CapybaraContract, provider);
   // const creatorWallet = anchor.Wallet.local();
-  const nftMint = Keypair.generate();
+  const nftMint = anchor.web3.Keypair.generate();
   const capyTokenMint = new PublicKey(
     "GgE14zkUVi1qeqoEQWZRL6MYf8oqDzfD2c7dgDzagef3"
   );
@@ -36,7 +36,7 @@ describe("capybara_contract", () => {
     [Buffer.from("mint-status"), numberToUint8Array(nft_number)],
     program.programId
   );
-  const collectionPubkey = new PublicKey("3rabf92GCK28Hai85ybS9GdM3EgVhoV1FL9HHHW8QUuj");
+  const collectionPubkey = new PublicKey("Fwb27FmykaLXKDcm7FqQKUc3efsdVswEYLVzAw2JqDJQ");
   // console.log("initializerAccount", creatorWallet.publicKey.toBase58());
   console.log("globalAccount", globalAccount.toBase58());
   console.log("vaultTokenAccount", vaultTokenAccount.toBase58());
@@ -61,6 +61,9 @@ describe("capybara_contract", () => {
         chill: "serene",
         curiosity: "time traveler",
         size: "miniature",
+        faction: "capybara",
+        realmAffiliation: "5",
+        rarityScore: "10"
       })
       .accountsPartial({
         globalAccount: globalAccount,

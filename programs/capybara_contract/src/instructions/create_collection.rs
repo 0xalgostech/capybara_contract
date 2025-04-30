@@ -42,7 +42,7 @@ pub fn handler(ctx: Context<CreateCollectionCtx>, args: CreateCollectionArgs) ->
             basis_points: 500,
             creators: vec![
                 Creator {
-                    address: ctx.accounts.global_account.key(),
+                    address: ctx.accounts.global_account.parent_royalties_address.key(),
                     percentage: 100
                 }
             ],

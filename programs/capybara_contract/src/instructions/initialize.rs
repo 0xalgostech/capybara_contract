@@ -28,6 +28,8 @@ pub fn handler(ctx: Context<InitializeCtx>, args: InitializeArgs) -> Result<()> 
     ctx.accounts.global_account.pro_pass_collection = args.pro_pass_collection;
     ctx.accounts.global_account.blessing_royalties_address = args.blessing_royalties_address;
     ctx.accounts.global_account.parent_royalties_address = args.parent_royalties_address;
+
+    ctx.accounts.global_account.initialized = true;
     Ok(())
 }
 
